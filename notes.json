@@ -1,0 +1,10 @@
+[
+  {
+    "title": "关于__init__.py文件",
+    "content": "__init__.py文件\n\t当文件夹包含__init__.py时，该文件夹成为一个包\n\timport该包时自动执行__init__.py中的代码"
+  },
+  {
+    "title": "github",
+    "content": "ssh-keygen -t ed25519 -C \"your_email@example.com\" #生成SSH密钥\n将公钥添加到GitHub​​：\n复制公钥内容：cat ~/.ssh/id_ed25519.pub\nGitHub设置 → SSH and GPG keys → New SSH key → 粘贴保存\n\n\ngit remote add origin 仓库连接 #将本地仓库连接到远程仓库，并为远程仓库起别名为origin\ngit push -u origin main #推送到origin仓库的main分支，-u代表之后使用git push会直接推送到main分支\n\ngit branch#查看分支\ngit branch new_branch#创建分支\ngit switch new_branch #切换分支\ngit branch -m master main          # 重命名本地分支\n\ngit add XXX 预添加代码文件到本地仓库\ngit commit -m “注释信息”  将预添加的代码文件真正提交到本地仓库\ngit push 将本地仓库推送到远程仓库\n\n\n"
+  }
+]
