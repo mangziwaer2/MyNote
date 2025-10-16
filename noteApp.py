@@ -12,7 +12,7 @@ class NoteTakingApp(QMainWindow):
     def __init__(self):
         super().__init__()
         self.setWindowTitle("Python 笔记软件")
-        self.setGeometry(100, 100, 900, 600)
+        self.setGeometry(100, 100, 1600, 1200)
 
         # 设置应用图标
         self.setWindowIcon(QIcon(self.create_icon()))
@@ -24,6 +24,16 @@ class NoteTakingApp(QMainWindow):
         self.notes = []
         self.current_note_index = -1
         self.notes_file = "notes.json"
+
+        # 获取用户文档目录
+        documents_path = os.path.join(os.path.expanduser("~"), "Documents")
+        self.notes_dir = os.path.join(documents_path, "PythonNotes")
+
+        # 创建笔记目录（如果不存在）
+        if not os.path.exists(self.notes_dir):
+            os.makedirs(self.notes_dir)
+
+        self.notes_file = os.path.join(self.notes_dir, "notes.json")
 
         # 加载笔记
         self.load_notes()
@@ -62,13 +72,13 @@ class NoteTakingApp(QMainWindow):
                 border: 1px solid #d0d0d0;
                 border-radius: 5px;
                 padding: 10px;
-                font-size: 14px;
+                font-size: 28px;
             }
             QLineEdit {
                 border: 1px solid #d0d0d0;
                 border-radius: 5px;
                 padding: 5px;
-                font-size: 14px;
+                font-size: 28px;
             }
             QPushButton {
                 background-color: #4682b4;
@@ -76,7 +86,7 @@ class NoteTakingApp(QMainWindow):
                 border: none;
                 border-radius: 5px;
                 padding: 8px 15px;
-                font-size: 14px;
+                font-size: 20px;
             }
             QPushButton:hover {
                 background-color: #5a9bd4;
@@ -85,7 +95,7 @@ class NoteTakingApp(QMainWindow):
                 background-color: #3a6a8c;
             }
             QLabel {
-                font-size: 14px;
+                font-size: 20px;
             }
         """)
 
