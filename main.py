@@ -2,4 +2,6 @@
 import torch
 
 def f():
-    pass
+    a=0
+    b=1
+    
